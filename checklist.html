@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check the Deal | Who Owns It?</title>
+  <meta name="description" content="An interactive three-question checklist for any app, subscription or online account. Nothing you type leaves your device.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Who Owns It?</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="checklist.html" aria-current="page">The Checklist</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="no-print">
+        <h1>Check the Deal</h1>
+        <p class="lead">Pick one app, subscription or account you use. Answer three questions honestly. Nobody sees your answers, because they never leave your phone.</p>
+
+        <form id="checklist" novalidate>
+          <div class="step">
+            <fieldset>
+              <legend>Step 1: What are you checking?</legend>
+              <p class="hint">For example: a streaming app, a payment app, a "free" game.</p>
+              <label for="thing" class="hint" style="display:block;margin:0 0 6px">Name it (optional)</label>
+              <input type="text" id="thing" autocomplete="off" placeholder="Type a name, or pick one below">
+              <div class="chips" role="group" aria-label="Quick picks">
+                <button type="button" class="chip" data-pick="a streaming app">Streaming</button>
+                <button type="button" class="chip" data-pick="a payment app">Payment app</button>
+                <button type="button" class="chip" data-pick="a social media app">Social media</button>
+                <button type="button" class="chip" data-pick="a free trial">Free trial</button>
+                <button type="button" class="chip" data-pick="something else">Other</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="step" data-q="owner">
+            <fieldset>
+              <legend>Step 2a: Who owns it?</legend>
+              <p class="hint">Do you know the company behind it, and can you find a real way to contact them?</p>
+              <div class="choices" role="group" aria-label="Who owns it">
+                <button type="button" class="choice" data-val="yes" aria-pressed="false">Yes</button>
+                <button type="button" class="choice" data-val="unsure" aria-pressed="false">Not sure</button>
+                <button type="button" class="choice" data-val="no" aria-pressed="false">No</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="step" data-q="sees">
+            <fieldset>
+              <legend>Step 2b: Who sees it?</legend>
+              <p class="hint">Do you know what it collects about you (contacts, location, spending) and who it shares that with?</p>
+              <div class="choices" role="group" aria-label="Who sees it">
+                <button type="button" class="choice" data-val="yes" aria-pressed="false">Yes</button>
+                <button type="button" class="choice" data-val="unsure" aria-pressed="false">Not sure</button>
+                <button type="button" class="choice" data-val="no" aria-pressed="false">No</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="step" data-q="leave">
+            <fieldset>
+              <legend>Step 2c: What does leaving cost?</legend>
+              <p class="hint">Could you cancel today, and do you know what you'd pay or lose?</p>
+              <div class="choices" role="group" aria-label="What does leaving cost">
+                <button type="button" class="choice" data-val="yes" aria-pressed="false">Yes</button>
+                <button type="button" class="choice" data-val="unsure" aria-pressed="false">Not sure</button>
+                <button type="button" class="choice" data-val="no" aria-pressed="false">No</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn">Show my result</button>
+          </div>
+          <p id="missing" class="hint" role="alert" hidden>Answer all three questions to see your result.</p>
+        </form>
+
+        <div id="result" class="result" tabindex="-1" aria-live="polite" hidden>
+          <h2 id="result-title"></h2>
+          <p id="result-body"></p>
+          <ul id="result-tips"></ul>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn ghost" id="again">Check another one</button>
+          <button type="button" class="btn ghost" id="print">Print the one-page checklist</button>
+        </div>
+
+        <p class="privacy"><strong>Privacy note:</strong> This checklist runs in your browser. Nothing you type is saved or sent anywhere. That's on purpose: a site about who sees your data shouldn't collect any.</p>
+      </section>
+
+      <section id="print-sheet-section">
+        <h2 class="no-print">The one-page checklist</h2>
+        <p class="no-print">Print this and keep it by the bill pile, or hand it to someone across a desk.</p>
+        <div class="print-sheet">
+          <h2>Who Owns It? Check the deal before you click "I agree."</h2>
+          <p>Write down three apps, subscriptions or accounts. Check a box for each question you can answer "yes."</p>
+          <table>
+            <thead>
+              <tr><th>App or account</th><th>Who owns it?</th><th>Who sees it?</th><th>What does leaving cost?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+              <tr><td></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+              <tr><td></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+            </tbody>
+          </table>
+          <p><strong>Not a yes?</strong> Search the name plus "reviews" or "scam." Check what the app can access in your phone's settings. Find the cancel button now, before you need it.</p>
+          <p class="privacy">From harrislaking.github.io/who-owns-it, a class project for ITED 350, Texas A&amp;M University&ndash;Texarkana.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A class project for ITED 350, Texas A&amp;M University&ndash;Texarkana. Not an official Ground Floor Collective website.</p>
+      <p>No data is collected on this site.</p>
+    </div>
+  </footer>
+  <script src="checklist.js"></script>
+</body>
+</html>
